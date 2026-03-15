@@ -1,0 +1,24 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/skill_exchange?currentSchema=public&reWriteBatchedInserts=true
+    username: postgres
+    password: bsj666
+    driver-class-name: org.postgresql.Driver
+  data:
+    redis:
+      host: localhost
+      port: 6379
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+
+jwt:
+  secret: "change_this_to_a_very_long_secret_key_at_least_32_chars"
+  expiration-minutes: 120
+
+server:
+  port: 8080

@@ -1,0 +1,129 @@
+<template>
+  <div class="page" v-if="group">
+    <div class="page-header">
+      <div>
+        <h2>Group #{{ group.id }}</h2>
+        <p>Status: <strong>{{ group.status }}</strong></p>
+      </div>
+      <div class="actions">
+        <el-button type="primary" class="primary" @click="join">Join</el-button>
+        <el-button type="success" class="primary" @click="confirm">Confirm</el-button>
+      </div>
+    </div>
+
+    <el-card class="card">
+      <div class="summary">
+        <div>
+          <div class="label">Match score</div>
+          <div class="value">{{ group.matchScore }}</div>
+        </div>
+        <div>
+          <div class="label">Members</div>
+          <div class="value">{{ group.members.length }}</div>
+        </div>
+      </div>
+      <el-table :data="group.members" class="table">
+        <el-table-column prop="userId" label="User ID" />
+        <el-table-column prop="status" label="Status" />
+        <el-table-column prop="role" label="Role" />
+      </el-table>
+    </el-card>
+  </div>
+</template>
+
+<script setup>
+import { onMounted, ref } from 'vue';
+import api from '../api';
+import { useRoute } from 'vue-router';
+
+const route = useRoute();
+const group = ref(null);
+
+const load = async () => {
+  const res = await api.get(`/group/detail/${route.params.id}`);
+  if (res.data.success) {
+    group.value = res.data.data;
+  }
+};
+
+const join = async () => {
+  await api.post('/group/join', { groupId: Number(route.params.id) });
+  await load();
+};
+
+const confirm = async () => {
+  await api.post('/group/confirm', { groupId: Number(route.params.id) });
+  await load();
+};
+
+onMounted(load);
+</script>
+
+<style scoped>
+.page {
+  max-width: 860px;
+  margin: 20px auto;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.page-header h2 {
+  margin: 0;
+  font-family: "Space Grotesk", "Segoe UI", sans-serif;
+}
+
+.page-header p {
+  margin: 6px 0 0;
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+}
+
+.card {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(229, 231, 235, 0.7);
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.label {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.value {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.table {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.primary {
+  border-radius: 999px;
+}
+
+@media (max-width: 960px) {
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
+</style>

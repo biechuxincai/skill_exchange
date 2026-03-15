@@ -1,0 +1,26 @@
+package com.skill.exchange.dto;
+
+public class ApiResponse<T> {
+    private boolean success;
+    private String message;
+    private T data;
+
+    public static <T> ApiResponse<T> ok(T data) {
+        ApiResponse<T> resp = new ApiResponse<>();
+        resp.success = true;
+        resp.message = "OK";
+        resp.data = data;
+        return resp;
+    }
+
+    public static <T> ApiResponse<T> error(String message) {
+        ApiResponse<T> resp = new ApiResponse<>();
+        resp.success = false;
+        resp.message = message;
+        return resp;
+    }
+
+    public boolean isSuccess() { return success; }
+    public String getMessage() { return message; }
+    public T getData() { return data; }
+}
