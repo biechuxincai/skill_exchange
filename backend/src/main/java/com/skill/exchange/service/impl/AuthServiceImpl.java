@@ -37,6 +37,7 @@ public class AuthServiceImpl implements AuthService {
         user.setNickname(request.getNickname());
         user.setTimezone(request.getTimezone());
         user.setCreatedAt(LocalDateTime.now());
+        user.setRole("USER");
         userMapper.insert(user);
         String token = jwtUtil.generateToken(user.getId(), user.getUsername());
         return new AuthResponse(token);

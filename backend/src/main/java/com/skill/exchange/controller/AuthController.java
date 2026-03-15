@@ -23,7 +23,7 @@ public class AuthController {
     @PostMapping("/register")
     public ApiResponse<AuthResponse> register(@Valid @RequestBody RegisterRequest request) {
         try {
-            return ApiResponse.ok(authService.register(request));
+            return ApiResponse.ok("注册成功", authService.register(request));
         } catch (IllegalArgumentException ex) {
             return ApiResponse.error(ex.getMessage());
         }
@@ -32,7 +32,7 @@ public class AuthController {
     @PostMapping("/login")
     public ApiResponse<AuthResponse> login(@Valid @RequestBody LoginRequest request) {
         try {
-            return ApiResponse.ok(authService.login(request));
+            return ApiResponse.ok("登录成功", authService.login(request));
         } catch (IllegalArgumentException ex) {
             return ApiResponse.error(ex.getMessage());
         }

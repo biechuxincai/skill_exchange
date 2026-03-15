@@ -1,9 +1,9 @@
-INSERT INTO users (username, password, nickname, timezone) VALUES
-('alice', '$2a$10$7EqJtq98hPqEX7fNZaFWoO4eYdGQw8sELpAo0P5NdVs4KJIp4jOS6', 'Alice', 'UTC-5'),
-('bob', '$2a$10$7EqJtq98hPqEX7fNZaFWoO4eYdGQw8sELpAo0P5NdVs4KJIp4jOS6', 'Bob', 'UTC+1'),
-('carol', '$2a$10$7EqJtq98hPqEX7fNZaFWoO4eYdGQw8sELpAo0P5NdVs4KJIp4jOS6', 'Carol', 'UTC+8'),
-('dave', '$2a$10$7EqJtq98hPqEX7fNZaFWoO4eYdGQw8sELpAo0P5NdVs4KJIp4jOS6', 'Dave', 'UTC+0'),
-('erin', '$2a$10$7EqJtq98hPqEX7fNZaFWoO4eYdGQw8sELpAo0P5NdVs4KJIp4jOS6', 'Erin', 'UTC-8');
+INSERT INTO users (username, password, nickname, timezone, role) VALUES
+('alice', '$2a$10$7EqJtq98hPqEX7fNZaFWoO4eYdGQw8sELpAo0P5NdVs4KJIp4jOS6', 'Alice', 'UTC-5', 'ADMIN'),
+('bob', '$2a$10$7EqJtq98hPqEX7fNZaFWoO4eYdGQw8sELpAo0P5NdVs4KJIp4jOS6', 'Bob', 'UTC+1', 'USER'),
+('carol', '$2a$10$7EqJtq98hPqEX7fNZaFWoO4eYdGQw8sELpAo0P5NdVs4KJIp4jOS6', 'Carol', 'UTC+8', 'USER'),
+('dave', '$2a$10$7EqJtq98hPqEX7fNZaFWoO4eYdGQw8sELpAo0P5NdVs4KJIp4jOS6', 'Dave', 'UTC+0', 'USER'),
+('erin', '$2a$10$7EqJtq98hPqEX7fNZaFWoO4eYdGQw8sELpAo0P5NdVs4KJIp4jOS6', 'Erin', 'UTC-8', 'USER');
 
 INSERT INTO skills (name, category) VALUES
 ('Java', 'Programming'),

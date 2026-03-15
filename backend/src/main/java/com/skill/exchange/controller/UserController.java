@@ -21,6 +21,6 @@ public class UserController {
     public ApiResponse<UserProfileDto> profile(HttpServletRequest request) {
         Long userId = (Long) request.getAttribute("userId");
         UserProfileDto dto = userService.getProfile(userId);
-        return ApiResponse.ok(dto);
+        return ApiResponse.ok("获取成功", dto);
     }
 }

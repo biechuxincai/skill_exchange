@@ -5,18 +5,27 @@
         <div class="brand-mark"></div>
         <div>
           <div class="brand-name">Skill Exchange</div>
-          <div class="brand-tag">Learn by teaching. Teach by learning.</div>
+          <div class="brand-tag">学以授人，教以共学。</div>
         </div>
       </div>
       <nav class="nav">
-        <button class="nav-link" :class="{ active: isActive('/') }" @click="go('/')">Home</button>
-        <button class="nav-link" @click="goHowItWorks">How it works</button>
-        <button class="nav-link" :class="{ active: isActive('/skills') }" @click="go('/skills')">Skills</button>
-        <button class="nav-link" :class="{ active: isActive('/matches') }" @click="go('/matches')">Matches</button>
+        <button class="nav-link" :class="{ active: isActive('/') }" @click="go('/')">首页</button>
+        <button class="nav-link" @click="goHowItWorks">如何运作</button>
+        <button v-if="isAuthed" class="nav-link" :class="{ active: isActive('/skills') }" @click="go('/skills')">技能档案</button>
+        <button v-if="isAuthed && isAdmin" class="nav-link" :class="{ active: isActive('/library') }" @click="go('/library')">技能库</button>
+        <button v-if="isAuthed" class="nav-link" :class="{ active: isActive('/matches') }" @click="go('/matches')">匹配结果</button>
+        <button v-if="isAuthed" class="nav-link" :class="{ active: isActive('/profile') }" @click="go('/profile')">个人资料</button>
       </nav>
-      <div class="actions">
-        <el-button class="ghost" @click="go('/login')">Login</el-button>
-        <el-button type="primary" class="solid" @click="go('/register')">Get started</el-button>
+      <div class="actions" v-if="!isAuthed">
+        <el-button class="ghost" @click="go('/login')">登录</el-button>
+        <el-button type="primary" class="solid" @click="go('/register')">立即开始</el-button>
+      </div>
+      <div class="actions" v-else>
+        <div class="user-chip">
+          <div class="avatar"></div>
+          <span>{{ displayName }}</span>
+        </div>
+        <el-button class="ghost" @click="logout">退出</el-button>
       </div>
     </header>
 
@@ -27,10 +36,15 @@
 </template>
 
 <script setup>
+import { computed, onMounted, watch } from 'vue';
 import { useRouter, useRoute } from 'vue-router';
+import { useAuthStore } from './store/auth';
+import { useUserStore } from './store/user';
 
 const router = useRouter();
 const route = useRoute();
+const auth = useAuthStore();
+const user = useUserStore();
 
 const go = (path) => {
   router.push(path);
@@ -41,6 +55,25 @@ const goHowItWorks = () => {
 };
 
 const isActive = (path) => route.path === path;
+const isAuthed = computed(() => Boolean(auth.token));
+const isAdmin = computed(() => Boolean(user.profile?.isAdmin));
+const displayName = computed(() => user.profile?.nickname || user.profile?.username || '成员');
+
+const logout = () => {
+  auth.clearToken();
+  user.clear();
+  router.push('/login');
+};
+
+const loadProfile = async () => {
+  if (auth.token) {
+    await user.loadProfile();
+  }
+};
+
+watch(() => auth.token, loadProfile, { immediate: true });
+
+onMounted(loadProfile);
 </script>
 
 <style>
@@ -136,6 +169,23 @@ body {
 .actions {
   display: flex;
   gap: 10px;
+  align-items: center;
+}
+
+.user-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.08);
+}
+
+.avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0ea5e9, #38bdf8);
 }
 
 .ghost {

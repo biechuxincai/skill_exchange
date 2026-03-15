@@ -2,29 +2,29 @@
   <div class="auth-shell">
     <el-card class="card">
       <div class="title">
-        <h2>Welcome back</h2>
-        <p>Log in to continue your skill exchange journey.</p>
+        <h2>欢迎回来</h2>
+        <p>登录后继续你的技能交换旅程。</p>
       </div>
       <el-form :model="form" label-position="top">
-        <el-form-item label="Username">
-          <el-input v-model="form.username" placeholder="Enter your username" />
+        <el-form-item label="用户名">
+          <el-input v-model="form.username" placeholder="输入用户名" />
         </el-form-item>
-        <el-form-item label="Password">
-          <el-input v-model="form.password" type="password" placeholder="Enter your password" />
+        <el-form-item label="密码">
+          <el-input v-model="form.password" type="password" placeholder="输入密码" />
         </el-form-item>
-        <el-button type="primary" class="primary" @click="submit">Login</el-button>
+        <el-button type="primary" class="primary" @click="submit">登录</el-button>
       </el-form>
       <div class="footer">
-        <span>New here?</span>
-        <el-link type="primary" @click="goRegister">Create an account</el-link>
+        <span>还没有账号？</span>
+        <el-link type="primary" @click="goRegister">立即注册</el-link>
       </div>
     </el-card>
     <div class="side-panel">
-      <h3>What you get</h3>
+      <h3>你将获得</h3>
       <ul>
-        <li>Matched to 4-6 person learning circles</li>
-        <li>Teach one skill and learn another</li>
-        <li>Groups activate after 4 confirmations</li>
+        <li>4-6 人同伴学习小组</li>
+        <li>一教一学，双向成长</li>
+        <li>4 人确认即激活</li>
       </ul>
     </div>
   </div>
@@ -32,19 +32,29 @@
 
 <script setup>
 import { reactive } from 'vue';
-import api from '../api';
+import api, { notifySuccess, notifyError } from '../api';
 import { useAuthStore } from '../store/auth';
+import { useUserStore } from '../store/user';
 import { useRouter } from 'vue-router';
 
 const router = useRouter();
 const auth = useAuthStore();
+const user = useUserStore();
 const form = reactive({ username: '', password: '' });
 
 const submit = async () => {
-  const res = await api.post('/auth/login', form);
-  if (res.data.success) {
-    auth.setToken(res.data.data.token);
-    router.push('/skills');
+  try {
+    const res = await api.post('/auth/login', form);
+    if (res.data.success) {
+      auth.setToken(res.data.data.token);
+      await user.loadProfile();
+      notifySuccess(res, '登录成功');
+      router.push('/skills');
+    } else {
+      notifyError(res, '登录失败');
+    }
+  } catch (err) {
+    notifyError(err?.response, '登录失败');
   }
 };
 

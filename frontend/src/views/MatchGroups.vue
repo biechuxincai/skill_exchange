@@ -2,10 +2,13 @@
   <div class="page">
     <div class="page-header">
       <div>
-        <h2>Recommended groups</h2>
-        <p>Based on your teach and learn skills.</p>
+        <h2>匹配结果</h2>
+        <p>基于你的教与学技能推荐小组。</p>
       </div>
-      <el-button class="ghost" @click="load">Refresh</el-button>
+      <div class="actions">
+        <el-button class="ghost" @click="load">刷新</el-button>
+        <el-button type="primary" class="primary" @click="rematch">重新匹配</el-button>
+      </div>
     </div>
     <GroupCard v-for="g in groups" :key="g.id" :group="g" @open="open" />
   </div>
@@ -13,7 +16,7 @@
 
 <script setup>
 import { onMounted, ref } from 'vue';
-import api from '../api';
+import api, { notifySuccess, notifyError } from '../api';
 import GroupCard from '../components/GroupCard.vue';
 import { useRouter } from 'vue-router';
 
@@ -24,6 +27,20 @@ const load = async () => {
   const res = await api.get('/match/groups');
   if (res.data.success) {
     groups.value = res.data.data;
+  }
+};
+
+const rematch = async () => {
+  try {
+    const res = await api.post('/match/refresh');
+    if (res.data.success) {
+      notifySuccess(res, '重新匹配完成');
+      await load();
+    } else {
+      notifyError(res, '重新匹配失败');
+    }
+  } catch (err) {
+    notifyError(err?.response, '重新匹配失败');
   }
 };
 
@@ -57,9 +74,18 @@ onMounted(load);
   color: var(--muted);
 }
 
+.actions {
+  display: flex;
+  gap: 10px;
+}
+
 .ghost {
   border-radius: 999px;
   border: 1px solid rgba(15, 23, 42, 0.15);
+}
+
+.primary {
+  border-radius: 999px;
 }
 
 @media (max-width: 960px) {

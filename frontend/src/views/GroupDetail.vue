@@ -2,30 +2,30 @@
   <div class="page" v-if="group">
     <div class="page-header">
       <div>
-        <h2>Group #{{ group.id }}</h2>
-        <p>Status: <strong>{{ group.status }}</strong></p>
+        <h2>小组 #{{ group.id }}</h2>
+        <p>状态：<strong>{{ group.status }}</strong></p>
       </div>
       <div class="actions">
-        <el-button type="primary" class="primary" @click="join">Join</el-button>
-        <el-button type="success" class="primary" @click="confirm">Confirm</el-button>
+        <el-button type="primary" class="primary" @click="join">加入</el-button>
+        <el-button type="success" class="primary" @click="confirm">确认</el-button>
       </div>
     </div>
 
     <el-card class="card">
       <div class="summary">
         <div>
-          <div class="label">Match score</div>
+          <div class="label">匹配得分</div>
           <div class="value">{{ group.matchScore }}</div>
         </div>
         <div>
-          <div class="label">Members</div>
+          <div class="label">成员数</div>
           <div class="value">{{ group.members.length }}</div>
         </div>
       </div>
       <el-table :data="group.members" class="table">
-        <el-table-column prop="userId" label="User ID" />
-        <el-table-column prop="status" label="Status" />
-        <el-table-column prop="role" label="Role" />
+        <el-table-column prop="userId" label="用户ID" />
+        <el-table-column prop="status" label="状态" />
+        <el-table-column prop="role" label="角色" />
       </el-table>
     </el-card>
   </div>
@@ -33,7 +33,7 @@
 
 <script setup>
 import { onMounted, ref } from 'vue';
-import api from '../api';
+import api, { notifySuccess, notifyError } from '../api';
 import { useRoute } from 'vue-router';
 
 const route = useRoute();
@@ -47,13 +47,31 @@ const load = async () => {
 };
 
 const join = async () => {
-  await api.post('/group/join', { groupId: Number(route.params.id) });
-  await load();
+  try {
+    const res = await api.post('/group/join', { groupId: Number(route.params.id) });
+    if (res.data.success) {
+      notifySuccess(res, '加入成功');
+      await load();
+    } else {
+      notifyError(res, '加入失败');
+    }
+  } catch (err) {
+    notifyError(err?.response, '加入失败');
+  }
 };
 
 const confirm = async () => {
-  await api.post('/group/confirm', { groupId: Number(route.params.id) });
-  await load();
+  try {
+    const res = await api.post('/group/confirm', { groupId: Number(route.params.id) });
+    if (res.data.success) {
+      notifySuccess(res, '确认成功');
+      await load();
+    } else {
+      notifyError(res, '确认失败');
+    }
+  } catch (err) {
+    notifyError(err?.response, '确认失败');
+  }
 };
 
 onMounted(load);

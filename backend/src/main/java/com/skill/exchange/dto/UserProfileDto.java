@@ -8,6 +8,7 @@ public class UserProfileDto {
     private String nickname;
     private String timezone;
     private LocalDateTime createdAt;
+    private String role;
 
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
@@ -19,4 +20,6 @@ public class UserProfileDto {
     public void setTimezone(String timezone) { this.timezone = timezone; }
     public LocalDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
+    public String getRole() { return role; }
+    public void setRole(String role) { this.role = role; }
 }

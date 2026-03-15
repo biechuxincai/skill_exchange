@@ -2,16 +2,16 @@
   <el-card class="card">
     <div class="header">
       <div>
-        <div class="group-id">Group #{{ group.id }}</div>
-        <div class="meta">Members: {{ group.memberCount }}</div>
+        <div class="group-id">小组 #{{ group.id }}</div>
+        <div class="meta">成员数：{{ group.memberCount }}</div>
       </div>
       <el-tag :type="group.status === 'ACTIVE' ? 'success' : 'warning'">{{ group.status }}</el-tag>
     </div>
     <div class="score">
-      <span>Match score</span>
+      <span>匹配得分</span>
       <strong>{{ group.matchScore }}</strong>
     </div>
-    <el-button type="primary" class="primary" @click="$emit('open', group.id)">View details</el-button>
+    <el-button type="primary" class="primary" @click="$emit('open', group.id)">查看详情</el-button>
   </el-card>
 </template>
 

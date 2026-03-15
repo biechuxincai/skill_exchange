@@ -9,4 +9,6 @@ public interface SkillService {
     void saveUserSkills(Long userId, SaveUserSkillsRequest request);
     List<UserSkill> getUserSkills(Long userId);
     List<Skill> getAllSkills();
+    Skill createSkill(String name, String category);
+    int importSkills(List<String> names, String category);
 }

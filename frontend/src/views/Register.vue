@@ -2,35 +2,35 @@
   <div class="auth-shell">
     <el-card class="card">
       <div class="title">
-        <h2>Create your account</h2>
-        <p>Join a group, teach one skill, and learn another.</p>
+        <h2>创建账号</h2>
+        <p>加入小组，教授一项技能，同时学习另一项技能。</p>
       </div>
       <el-form :model="form" label-position="top">
-        <el-form-item label="Username">
-          <el-input v-model="form.username" placeholder="Pick a username" />
+        <el-form-item label="用户名">
+          <el-input v-model="form.username" placeholder="填写用户名" />
         </el-form-item>
-        <el-form-item label="Password">
-          <el-input v-model="form.password" type="password" placeholder="Create a password" />
+        <el-form-item label="密码">
+          <el-input v-model="form.password" type="password" placeholder="设置密码" />
         </el-form-item>
-        <el-form-item label="Nickname">
-          <el-input v-model="form.nickname" placeholder="Public display name" />
+        <el-form-item label="昵称">
+          <el-input v-model="form.nickname" placeholder="公开显示名称" />
         </el-form-item>
-        <el-form-item label="Timezone">
+        <el-form-item label="时区">
           <el-input v-model="form.timezone" placeholder="UTC+0" />
         </el-form-item>
-        <el-button type="primary" class="primary" @click="submit">Register</el-button>
+        <el-button type="primary" class="primary" @click="submit">注册</el-button>
       </el-form>
       <div class="footer">
-        <span>Already have an account?</span>
-        <el-link type="primary" @click="goLogin">Log in</el-link>
+        <span>已有账号？</span>
+        <el-link type="primary" @click="goLogin">去登录</el-link>
       </div>
     </el-card>
     <div class="side-panel">
-      <h3>How matching works</h3>
+      <h3>匹配机制</h3>
       <ul>
-        <li>Teach-skill to learn-skill overlap adds points.</li>
-        <li>Groups are ranked by average pair score.</li>
-        <li>Confirm to activate once 4 members join.</li>
+        <li>教与学匹配即可加分</li>
+        <li>小组按平均得分排序</li>
+        <li>4 人确认立即激活</li>
       </ul>
     </div>
   </div>
@@ -38,19 +38,29 @@
 
 <script setup>
 import { reactive } from 'vue';
-import api from '../api';
+import api, { notifySuccess, notifyError } from '../api';
 import { useAuthStore } from '../store/auth';
+import { useUserStore } from '../store/user';
 import { useRouter } from 'vue-router';
 
 const router = useRouter();
 const auth = useAuthStore();
+const user = useUserStore();
 const form = reactive({ username: '', password: '', nickname: '', timezone: '' });
 
 const submit = async () => {
-  const res = await api.post('/auth/register', form);
-  if (res.data.success) {
-    auth.setToken(res.data.data.token);
-    router.push('/skills');
+  try {
+    const res = await api.post('/auth/register', form);
+    if (res.data.success) {
+      auth.setToken(res.data.data.token);
+      await user.loadProfile();
+      notifySuccess(res, '注册成功');
+      router.push('/skills');
+    } else {
+      notifyError(res, '注册失败');
+    }
+  } catch (err) {
+    notifyError(err?.response, '注册失败');
   }
 };
 

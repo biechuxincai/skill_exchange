@@ -26,6 +26,7 @@ public class UserServiceImpl implements UserService {
         dto.setNickname(user.getNickname());
         dto.setTimezone(user.getTimezone());
         dto.setCreatedAt(user.getCreatedAt());
+        dto.setRole(user.getRole());
         return dto;
     }
 }

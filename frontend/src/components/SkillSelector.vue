@@ -1,36 +1,36 @@
 <template>
   <div>
     <el-table :data="localSkills" style="width: 100%" class="table">
-      <el-table-column label="Skill">
+      <el-table-column label="技能">
         <template #default="scope">
-          <el-select v-model="scope.row.skillId" placeholder="Select">
+          <el-select v-model="scope.row.skillId" placeholder="选择技能">
             <el-option v-for="s in skills" :key="s.id" :label="s.name" :value="s.id" />
           </el-select>
         </template>
       </el-table-column>
-      <el-table-column label="Type">
+      <el-table-column label="类型">
         <template #default="scope">
-          <el-select v-model="scope.row.type" placeholder="Type">
-            <el-option label="teach" value="teach" />
-            <el-option label="learn" value="learn" />
+          <el-select v-model="scope.row.type" placeholder="类型">
+            <el-option label="教" value="teach" />
+            <el-option label="学" value="learn" />
           </el-select>
         </template>
       </el-table-column>
-      <el-table-column label="Level">
+      <el-table-column label="等级">
         <template #default="scope">
-          <el-select v-model="scope.row.level" placeholder="Level">
+          <el-select v-model="scope.row.level" placeholder="等级">
             <el-option v-for="n in [1,2,3,4,5]" :key="n" :label="n" :value="n" />
           </el-select>
         </template>
       </el-table-column>
-      <el-table-column label="Actions" width="120">
+      <el-table-column label="操作" width="120">
         <template #default="scope">
-          <el-button type="danger" size="small" @click="remove(scope.$index)">Remove</el-button>
+          <el-button type="danger" size="small" @click="remove(scope.$index)">移除</el-button>
         </template>
       </el-table-column>
     </el-table>
 
-    <el-button class="mt" type="primary" @click="addRow">Add skill</el-button>
+    <el-button class="mt" type="primary" @click="addRow">新增技能</el-button>
   </div>
 </template>
 

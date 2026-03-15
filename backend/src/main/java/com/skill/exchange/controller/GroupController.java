@@ -27,18 +27,18 @@ public class GroupController {
     public ApiResponse<String> join(@Valid @RequestBody GroupJoinRequest request, HttpServletRequest http) {
         Long userId = (Long) http.getAttribute("userId");
         groupService.joinGroup(userId, request.getGroupId());
-        return ApiResponse.ok("joined");
+        return ApiResponse.ok("加入成功", "joined");
     }
 
     @PostMapping("/confirm")
     public ApiResponse<String> confirm(@Valid @RequestBody GroupConfirmRequest request, HttpServletRequest http) {
         Long userId = (Long) http.getAttribute("userId");
         groupService.confirmGroup(userId, request.getGroupId());
-        return ApiResponse.ok("confirmed");
+        return ApiResponse.ok("确认成功", "confirmed");
     }
 
     @GetMapping("/detail/{id}")
     public ApiResponse<GroupDetailDto> detail(@PathVariable("id") Long id) {
-        return ApiResponse.ok(groupService.getGroupDetail(id));
+        return ApiResponse.ok("获取成功", groupService.getGroupDetail(id));
     }
 }

@@ -9,7 +9,9 @@ import com.skill.exchange.mapper.SkillMapper;
 import com.skill.exchange.mapper.UserSkillMapper;
 import com.skill.exchange.service.SkillService;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.concurrent.TimeUnit;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
@@ -69,5 +71,46 @@ public class SkillServiceImpl implements SkillService {
         List<Skill> skills = skillMapper.selectList(null);
         redisTemplate.opsForValue().set(key, skills, 60, TimeUnit.MINUTES);
         return skills;
+    }
+
+    @Override
+    @Transactional
+    public Skill createSkill(String name, String category) {
+        Skill existing = skillMapper.selectOne(new QueryWrapper<Skill>().eq("name", name));
+        if (existing != null) {
+            return existing;
+        }
+        Skill skill = new Skill();
+        skill.setName(name);
+        skill.setCategory(category);
+        skillMapper.insert(skill);
+        redisTemplate.delete("skills:all");
+        return skill;
+    }
+
+    @Override
+    @Transactional
+    public int importSkills(List<String> names, String category) {
+        Set<String> unique = new HashSet<>();
+        for (String name : names) {
+            if (name != null && !name.trim().isEmpty()) {
+                unique.add(name.trim());
+            }
+        }
+        int added = 0;
+        for (String name : unique) {
+            Skill existing = skillMapper.selectOne(new QueryWrapper<Skill>().eq("name", name));
+            if (existing == null) {
+                Skill skill = new Skill();
+                skill.setName(name);
+                skill.setCategory(category);
+                skillMapper.insert(skill);
+                added++;
+            }
+        }
+        if (added > 0) {
+            redisTemplate.delete("skills:all");
+        }
+        return added;
     }
 }

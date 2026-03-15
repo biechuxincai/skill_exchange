@@ -14,6 +14,7 @@ public class User {
     private String password;
     private String nickname;
     private String timezone;
+    private String role;
     @TableField("created_at")
     private LocalDateTime createdAt;
 
@@ -27,6 +28,8 @@ public class User {
     public void setNickname(String nickname) { this.nickname = nickname; }
     public String getTimezone() { return timezone; }
     public void setTimezone(String timezone) { this.timezone = timezone; }
+    public String getRole() { return role; }
+    public void setRole(String role) { this.role = role; }
     public LocalDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
 }

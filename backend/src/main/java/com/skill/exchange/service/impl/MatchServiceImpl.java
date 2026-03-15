@@ -50,6 +50,13 @@ public class MatchServiceImpl implements MatchService {
             return (List<MatchGroupDto>) cached;
         }
         List<GroupMember> members = groupMemberMapper.selectList(new QueryWrapper<GroupMember>().eq("user_id", userId));
+        if (members.isEmpty()) {
+            Long groupsCount = groupMapper.selectCount(null);
+            if (groupsCount == null || groupsCount == 0) {
+                generateCandidateGroups();
+                members = groupMemberMapper.selectList(new QueryWrapper<GroupMember>().eq("user_id", userId));
+            }
+        }
         List<MatchGroupDto> result = new ArrayList<>();
         for (GroupMember member : members) {
             GroupEntity group = groupMapper.selectById(member.getGroupId());
